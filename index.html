@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            background-image: url('https://private-us-east-1.manuscdn.com/sessionFile/gsNGnnEF2x5yqm5E2kqLLF/sandbox/o2ZxQ3XDhduBzWD5rMIemE-img-1_1771017978000_na1fn_dmFsZW50aW5lLWhlcm8tYmc.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvZ3NOR25uRUYyeDV5cW01RTJrcUxMRi9zYW5kYm94L28yWnhRM1hEaGR1QnpXRDVyTUllbUUtaW1nLTFfMTc3MTAxNzk3ODAwMF9uYTFmbl9kbUZzWlc1MGFXNWxMV2hsY204dFltYy5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=pARpNporzv5C-zvWGkksFGIWoM6qp~~AJq3A4A-kcOWusDtFF7eqbWmbTLXh7utDQoV~FPPebXIghZTPAc5eOwbk5Rx7e~GpW3vIjMKio7qpmSWqTTWoBEeNlXFv847hFIyNunNRfBz2SaO6JTVdJzxn07G1D5ZSpvGCAWwuAl~uSIXIOJWO5YeND~-xqXyFbeJr81fdzMq2pTwMLcJEq~9BucTsgl5-xf14GBP0q1F-oDIZ38c2CpFKeCyZl5nU2qgyQtqw8i3Hl3LTMkR3YPp8GnPNoktYX4fdlynLUjj-DqsfscUYzoFLvYOQOec4PoKIKq-~ZWIZt~B24bV2tg__');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.75rem;
+            }
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .buttons-container {
+                gap: 3rem;
+            }
+        }
+
+        button {
+            padding: 1.5rem 2rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @media (min-width: 768px) {
+            button {
+                padding: 1.5rem 3rem;
+                font-size: 1.5rem;
+            }
+        }
+
+        .yes-btn {
+            background-color: #ef4444;
+        }
+
+        .yes-btn:hover {
+            background-color: #dc2626;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .no-btn-wrapper {
+            position: relative;
+            width: 8rem;
+            height: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .no-btn-wrapper {
+                width: 10rem;
+                height: 5rem;
+            }
+        }
+
+        .no-btn {
+            position: absolute;
+            background-color: #ef4444;
+            transition: all 0.3s ease;
+        }
+
+        .no-btn:hover {
+            background-color: #dc2626;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        .no-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .no-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-message {
+            margin-top: 3rem;
+            text-align: center;
+            animation: bounce 1s infinite;
+        }
+
+        .success-message p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .success-message p {
+                font-size: 2.25rem;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .falling-emoji {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            z-index: 5;
+            animation: fall 3s linear forwards;
+        }
+
+        @media (min-width: 768px) {
+            .falling-emoji {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="overlay"></div>
+        
+        <div class="content">
+            <h1>Will you be my fucking Valentine?</h1>
+            
+            <div class="buttons-container">
+                <button class="yes-btn" id="yesBtn">Yes💕</button>
+                
+                <div class="no-btn-wrapper">
+                    <button class="no-btn visible" id="noBtn">No😢</button>
+                </div>
+            </div>
+            
+            <div class="success-message" id="successMessage" style="display: none;">
+                <p>🎉 Fuck! You made Big Daddy so happy! 🎉</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('container');
+        const successMessage = document.getElementById('successMessage');
+        
+        let noButtonHideTimeout = null;
+
+        // Handle Yes button click
+        yesBtn.addEventListener('click', function() {
+            successMessage.style.display = 'block';
+            
+            // Create falling emojis
+            const emojis = ['❤️', '💕', '💖', '💗', '💝', '🎉', '✨'];
+            
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'falling-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.top = '-50px';
+                container.appendChild(emoji);
+                
+                // Remove emoji after animation completes
+                setTimeout(() => {
+                    emoji.remove();
+                }, 3000);
+            }
+            
+            // Clear success message after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // Handle No button hover
+        noBtn.addEventListener('mouseenter', function() {
+            const rect = noBtn.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            
+            // Generate random position within container
+            const maxX = containerRect.width - rect.width - 20;
+            const maxY = containerRect.height - rect.height - 20;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.transform = `translate(${newX}px, ${newY}px)`;
+            
+            // Hide button
+            noBtn.classList.remove('visible');
+            noBtn.classList.add('hidden');
+            
+            // Clear existing timeout
+            if (noButtonHideTimeout) {
+                clearTimeout(noButtonHideTimeout);
+            }
+            
+            // Show button again after 2 seconds
+            noButtonHideTimeout = setTimeout(() => {
+                noBtn.classList.remove('hidden');
+                noBtn.classList.add('visible');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
